@@ -62,20 +62,20 @@
  * letter
  * favorited words
 
- # Design
+# Design
 
- * UI components will share a base interface for providing I/O to affect letters
+* UI components will share a base interface for providing I/O to affect letters
   * Use either derived state or events to drive changes
   * Will be primarily focused around letter data and changes
   * All properties and methods will be for purpose of communicating with the control service
   * Control service will then be a proxy for data that will be used to drive letter data
- * use adapters in cases where the interface doesn't translate 1:1 to the data manipulation
- * Component types will have a base model that can be built upon but won't change interface
- * Behavior components will directly communicate with Control service, providing actions to recieve state
- * Component list:
+* use adapters in cases where the interface doesn't translate 1:1 to the data manipulation
+* Component types will have a base model that can be built upon but won't change interface
+* Behavior components will directly communicate with Control service, providing actions to receive state
+* Component list:
   * keyboard - houses letter tiles in starting position, arranges letters with CSS grid and data sets
     tiles are duplicated when placed and do not leave keyboard as to mirror and represent the letter states
   * tile - houses letter, provides interaction behaviors through child components
   * tile/behavior - wrapper component that yields interaction api and data to interface with control service
-  * tray - receives letter tiles and provides data for letter data manipulation when changing state
+  * tray - recieves letter tiles and provides data for letter data manipulation when changing state
   * tray/behavior - wrapper component that yields interaction api and data to interface with control service
