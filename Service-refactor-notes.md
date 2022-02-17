@@ -74,3 +74,37 @@ Service to house settings and provide access through actions and derived state
 ### Getters
 * keyboardTypeOptions - [array] array containing all of the keyboard type options, used for select in settings
 * 
+
+
+# Update cycle
+To ensure we are not doing more work than necessary, we need to design an update cycle for handling updates. An update should not possibly trigger additional updates within the same cycle, so we will need to have updates queue up for the next process rather than kicking off additional work.
+
+### State of concern
+* possibleWords
+* letterData (each individual letter and it's location)
+* excludedLetters
+* trays (each individual tray inventory)
+* tooManyFoundLetters
+* foundLetters
+* foundWordLetters
+* manualExcludedLetters
+* deadLetters
+
+### Order of Operations
+1. Update is requested (a Letter position change has been requested)
+
+
+Collect -> Prepare -> Update -> Resolve -> Collect
+
+Collect phase refers to a queue that has a state
+UpdateQueue
+States:
+* active - queue is active and accepting update operations
+* processing - queue is active and not accepting update operations
+* inactive - queue is inactive and not accepting update operations
+
+Prepare
+1. reset any temporary state (like auto excluded letters)
+
+Update
+1. process update queue rebuild possible word list with temporary state
